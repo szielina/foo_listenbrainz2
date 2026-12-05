@@ -1,5 +1,14 @@
 # ListenBrainz 2
 
+> **This is a fork of [phw/foo_listenbrainz2](https://github.com/phw/foo_listenbrainz2).**
+> Differences from the original:
+>
+> - Support for internet radio streams: `playing_now` is sent whenever the stream's track changes, and a listen is submitted for each stream track after 30 seconds of actual listening time (seeks and pauses are not counted).
+> - The current stream track is cached so it can still be submitted after a crash.
+> - All requests are sent through a single worker queue, so the listen of the previous stream track always reaches the server before the `playing_now` of the next one.
+>
+> Releases and installation instructions below refer to the original project.
+
 A foobar2000 component to submit the music you listened to to [ListenBrainz](https://listenbrainz.org) or another ListenBrainz compatible scrobble server (for example [Maloja](https://github.com/krateng/maloja)).
 
 This component was originally written by [marc2k3](https://github.com/marc2k3/). This repository is an attempt to preserve the source code of this excellent component and hopefully to revive the development.

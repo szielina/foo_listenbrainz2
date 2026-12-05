@@ -6,7 +6,7 @@ namespace lbz
 {
 	static constexpr const char* component_name = "ListenBrainz 2";
 	static constexpr const char* component_dll_name = "foo_listenbrainz2.dll";
-	static constexpr const char* component_version = "1.5.0";
+	static constexpr const char* component_version = "1.6.0";
 	static constexpr const char* component_info = "Copyright (C) 2020 marc2003\nCopyright (C) 2022-2023 phw\n\nBuild: " __TIME__ ", " __DATE__;
 	static constexpr const char* help_url = "https://github.com/phw/foo_listenbrainz2";
 	static constexpr size_t cache_max = 50;
@@ -28,6 +28,7 @@ namespace lbz
 		static constexpr GUID str_query = { 0xc026551f, 0xfa92, 0x4917, { 0xa5, 0xbe, 0x28, 0x4f, 0x9b, 0x6d, 0x80, 0xdf } };
 
 		static constexpr GUID cache = { 0x253657c9, 0xef78, 0x457c, { 0x97, 0xd3, 0xbc, 0x7, 0x19, 0xa4, 0x57, 0xea } };
+		static constexpr GUID dynamic_track_cache = { 0x8b7e21a4, 0x6c93, 0x4d52,{ 0xa1, 0x35, 0x72, 0xe9, 0x0c, 0xb4, 0x61, 0xf8 } };
 
 		// Legacy cache configuration, only used for migrations
 		static constexpr GUID str_cache = { 0x1b2db62, 0x2d12, 0x4fcb, { 0xbb, 0xc3, 0x87, 0x2f, 0xd4, 0x28, 0xf7, 0x2d } };

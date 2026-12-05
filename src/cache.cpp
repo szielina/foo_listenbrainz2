@@ -3,7 +3,10 @@
 
 namespace lbz
 {
-	listen_cache::listen_cache(GUID const& guid) : cfg_var(guid) {}
+	listen_cache::listen_cache(GUID const& guid, bool migrate_legacy)
+		: cfg_var(guid), m_migrate_legacy(migrate_legacy)
+	{
+	}
 
 	void listen_cache::add(json data)
 	{
@@ -69,18 +72,29 @@ namespace lbz
 
 	void listen_cache::set_default()
 	{
-		json legacy_cache = json::parse(prefs::str_cache.get_ptr(), nullptr, false);
-		prefs::str_cache = "null";  // Reset the legacy cache
 		PFC_INSYNC_WRITE(m_lock);
-		if (legacy_cache.is_array())
+
+		if (m_migrate_legacy)
 		{
-			m_cache = legacy_cache;
-			spam(PFC_string_formatter() << "Loaded " << m_cache.size() << " listen(s) from legacy cache");
+			json legacy_cache = json::parse(prefs::str_cache.get_ptr(), nullptr, false);
+
+			if (legacy_cache.is_array())
+			{
+				m_cache = legacy_cache;
+				spam(PFC_string_formatter() << "Loaded " << m_cache.size() << " listen(s) from legacy cache");
+			}
+			else
+			{
+				m_cache = json::array();
+				spam("Initialized empty listen cache");
+			}
+
+			prefs::str_cache = "null";
 		}
 		else
 		{
 			m_cache = json::array();
-			spam(PFC_string_formatter() << "Initialized empty listen cache");
+			spam("Initialized empty dynamic track cache");
 		}
 	}
 }

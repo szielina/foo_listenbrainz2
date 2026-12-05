@@ -31,6 +31,7 @@ namespace lbz
 		extern cfg_string str_query;
 
 		extern listen_cache cache;
+		extern listen_cache dynamic_track_cache;
 
 		// Legacy cache configuration, only used for migrations
 		extern cfg_string str_cache;

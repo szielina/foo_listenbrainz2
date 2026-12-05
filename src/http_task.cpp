@@ -19,6 +19,19 @@ namespace lbz
 		const bool ok = status.is_string() && status.get_ref<const std::string&>() == "ok";
 		const bool bad = code.is_number_unsigned() && code.get<size_t>() == 400U;
 
+		if (m_listen_type == listen_type::playing_now)
+		{
+			if (ok)
+				spam("Now Playing submitted OK!");
+			else 
+			{
+				const std::string message = "Now Playing submission failed: " + j.dump();
+				spam(message.c_str());
+			}
+
+			return;
+		}
+
 		if (m_listen_type == listen_type::single)
 		{
 			if (ok)
@@ -95,7 +108,11 @@ namespace lbz
 			buffer = e.what();
 		}
 
-		if (m_listen_type != listen_type::playing_now)
+		if (m_listen_type == listen_type::playing_now)
+		{
+			spam(PFC_string_formatter() << "Now Playing HTTP response: " << buffer);
+		}
+		else
 		{
 			spam(buffer);
 			if (m_listen_type == listen_type::single) cache();

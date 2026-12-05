@@ -16,6 +16,7 @@ namespace lbz
 		cfg_string str_query(guids::str_query, defaults::str_query);
 
 		listen_cache cache(guids::cache);
+		listen_cache dynamic_track_cache(guids::dynamic_track_cache, false);
 
 		cfg_string str_cache(guids::str_cache, defaults::str_cache);
 	}

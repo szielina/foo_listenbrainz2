@@ -6,7 +6,7 @@ namespace lbz
 	class listen_cache : cfg_var
 	{
 	public:
-		listen_cache(GUID const& guid);
+		listen_cache(GUID const& guid, bool migrate_legacy = true);
 		void add(json data);
 		json get_batch(size_t count);
 		void drop(size_t count);
@@ -20,6 +20,8 @@ namespace lbz
 		void set_default();
 
 		json m_cache;
+		bool m_migrate_legacy;
+
 		pfc::readWriteLock m_lock;
 	};
 }
