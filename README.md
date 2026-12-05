@@ -4,10 +4,10 @@
 > Differences from the original:
 >
 > - Support for internet radio streams: `playing_now` is sent whenever the stream's track changes, and a listen is submitted for each stream track after 30 seconds of actual listening time (seeks and pauses are not counted).
-> - The current stream track is cached so it can still be submitted after a crash.
+> - The current stream track is stored in a persistent cache and submitted on the next stream track change after a restart, if it was not submitted before.
 > - All requests are sent through a single worker queue, so the listen of the previous stream track always reaches the server before the `playing_now` of the next one.
 >
-> Releases and installation instructions below refer to the original project.
+> Releases of the original project do not include these changes.
 
 A foobar2000 component to submit the music you listened to to [ListenBrainz](https://listenbrainz.org) or another ListenBrainz compatible scrobble server (for example [Maloja](https://github.com/krateng/maloja)).
 
@@ -21,8 +21,7 @@ This component was originally written by [marc2k3](https://github.com/marc2k3/).
 
 ## Download & Installation
 
-Download the component archive (`.fb2k-component`) from the [release page](https://github.com/phw/foo_listenbrainz2/releases). Follow the instructions [How to install a component](https://wiki.hydrogenaud.io/index.php?title=Foobar2000:How_to_install_a_component) in the Foobar2000 Wiki.
-
+Download the component archive (`.fb2k-component`) from the [release page](https://github.com/szielina/foo_listenbrainz2/releases). Follow the instructions [How to install a component](https://wiki.hydrogenaud.io/index.php?title=Foobar2000:How_to_install_a_component) in the Foobar2000 Wiki.
 
 ## What is ListenBrainz?
 
