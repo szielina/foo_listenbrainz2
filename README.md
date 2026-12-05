@@ -58,7 +58,7 @@ For convenience, submissions can be enabled/disabled via the main `Playback` men
 
 The following conditions must be met for a track to be submitted:
 
-- The track must be at least 5 seconds long. Anything shorter or unknown will be ignored.
+- The track must be at least 5 seconds long. Anything shorter or unknown will be ignored. Streams are handled separately: a listen is submitted for each stream track after 30 seconds of actual listening time.
 - Like [Last.fm](https://last.fm), you must listen to at least half the track or 4 minutes - whichever comes first.
 - The submission must be enabled when the track begins AND at the time of submission during playback.
 - The track must contain `ARTIST` and `TITLE` tags as a bare minimum. Any tracks without them are silently ignored.
@@ -100,7 +100,6 @@ This happens automatically so you don't need to do anything to trigger it. If yo
 
 ## Limitations
 
-- Currently there is no support for streams or tracks of an unknown length.
 - [foobar2000](https://foobar2000.org) does not support reading track id ([recording](https://musicbrainz.org/doc/Recording)) tags that are written to MP3s as `UFID` by [MusicBrainz Picard](https://picard.musicbrainz.org/).
 
 
